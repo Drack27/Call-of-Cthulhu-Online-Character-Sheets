@@ -1,13 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Call of Cthulhu — Investigator Sheet</title>
-    <link rel="icon" type="image/svg+xml" href="/eye.svg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call of Cthulhu — Investigator Sheet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="tabs" id="tab-buttons">
+      <button class="tab-btn active" data-tab="sheet">Sheet</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+      <button class="tab-btn" data-tab="combat">Combat</button>
+      <button class="tab-btn" data-tab="background">Background & Gear</button>
+    </div>
+    <div class="controls">
+      <span id="save-status" class="save-status"></span>
+      <button class="btn" id="btn-new">New</button>
+      <button class="btn primary" id="btn-save">Save</button>
+      <select id="load-select" class="load-select">
+        <option value="">Load...</option>
+      </select>
+      <button class="btn" id="btn-delete">Delete</button>
+    </div>
+  </nav>
+
+  <div class="container" id="app-content">
+    <!-- SHEET TAB -->
+    <div id="tab-sheet" class="tab-content active">
+      <div class="card">
+        <div class="card-title">Identity</div>
+        <div class="form-row">
+          <div class="form-col"><label>Name</label><input type="text" class="input-text" data-field="identity.name"></div>
+          <div class="form-col"><label>Player</label><input type="text" class="input-text" data-field="identity.player"></div>
+          <div class="form-col"><label>Occupation</label><input type="text" class="input-text" data-field="identity.occupation"></div>
+          <div class="form-col"><label>Age</label><input type="text" class="input-text" data-field="identity.age"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-col"><label>Sex</label><input type="text" class="input-text" data-field="identity.sex"></div>
+          <div class="form-col"><label>Residence</label><input type="text" class="input-text" data-field="identity.residence"></div>
+          <div class="form-col"><label>Birthplace</label><input type="text" class="input-text" data-field="identity.birthplace"></div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div>
+          <div class="card">
+            <div class="card-title">Characteristics</div>
+            <div class="char-grid" id="char-grid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Derived Attributes</div>
+            <div class="derived-grid">
+              <div class="derived-box">
+                <div class="derived-header"><span>Hit Points</span></div>
+                <div class="derived-val">
+                  <input type="number" data-field="derivedAttributes.hp.current">
+                  <span class="text-dim">/ <span id="val-hp-max">0</span></span>
+                </div>
+                <div class="pips" id="pips-hp"></div>
+              </div>
+              <div class="derived-box">
+                <div class="derived-header"><span>Magic Points</span></div>
+                <div class="derived-val">
+                  <input type="number" data-field="derivedAttributes.mp.current">
+                  <span class="text-dim">/ <span id="val-mp-max">0</span></span>
+                </div>
+                <div class="pips" id="pips-mp"></div>
+              </div>
+              <div class="derived-box">
+                <div class="derived-header"><span>Sanity</span></div>
+                <div class="derived-val">
+                  <input type="number" data-field="derivedAttributes.sanity.current">
+                  <span class="text-dim">/ <span id="val-san-max">99</span></span>
+                </div>
+                <div class="san-bar-container"><div class="san-bar" id="san-bar"></div></div>
+                <div class="san-info">Start: <span id="val-san-start">0</span></div>
+              </div>
+              <div class="derived-box">
+                <div class="derived-header"><span>Luck</span></div>
+                <div class="derived-val">
+                  <input type="number" data-field="derivedAttributes.luck.current">
+                  <span class="text-dim">/</span>
+                  <input type="number" data-field="derivedAttributes.luck.max" style="width:2.5rem; text-align:left;">
+                </div>
+              </div>
+              <div class="derived-box">
+                <div class="derived-header"><span>Move Rate</span></div>
+                <div class="derived-text-val" id="val-move">0</div>
+                <div style="margin-top:0.5rem">
+                  <label>Override</label>
+                  <input type="text" class="input-text" data-field="derivedAttributes.movementRate">
+                </div>
+              </div>
+              <div class="derived-box">
+                <div class="derived-header"><span>Build & Damage Bonus</span></div>
+                <div class="derived-text-val">
+                  Build: <span id="val-build">0</span><br>
+                  DB: <span id="val-db">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">Quick Reference</div>
+            <div class="quick-ref-list" id="quick-ref-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS TAB -->
+    <div id="tab-skills" class="tab-content">
+      <div class="card">
+        <div class="skills-header">
+          <div class="card-title" style="margin-bottom:0; border:none;">Investigator Skills</div>
+          <input type="text" id="skill-filter" class="input-text" style="width:200px" placeholder="Filter skills...">
+        </div>
+        <div class="skills-grid" id="skills-container">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBAT TAB -->
+    <div id="tab-combat" class="tab-content">
+      <div class="card">
+        <div class="card-title">Combat Summary</div>
+        <div class="form-row mono">
+          <div class="form-col"><strong>Build:</strong> <span id="combat-build">0</span></div>
+          <div class="form-col"><strong>Damage Bonus:</strong> <span id="combat-db">0</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Weapons</div>
+        <div style="overflow-x:auto;">
+          <table class="combat-table" id="weapons-table">
+            <thead>
+              <tr>
+                <th>Weapon/Attack</th>
+                <th style="width:60px">Skill%</th>
+                <th>Damage</th>
+                <th>Range</th>
+                <th>Atk/Rd</th>
+                <th>Ammo</th>
+                <th>Malf.</th>
+                <th style="width:40px"></th>
+              </tr>
+            </thead>
+            <tbody id="weapons-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <button class="btn" id="btn-add-weapon" style="margin-top:1rem">+ Add Weapon</button>
+      </div>
+    </div>
+
+    <!-- BACKGROUND & GEAR TAB -->
+    <div id="tab-background" class="tab-content">
+      <div class="grid-2col">
+        <div>
+          <div class="card">
+            <div class="card-title">Background</div>
+            <div class="form-group">
+              <label>Backstory</label>
+              <textarea class="textarea-field" data-field="background.backstory"></textarea>
+            </div>
+            <div id="background-collapsibles">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title">Gear & Possessions</div>
+            <div class="form-group">
+              <label>Items</label>
+              <textarea class="textarea-field" data-field="gear.items" style="min-height:150px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Spending Level</label>
+              <input type="text" class="input-text" data-field="gear.spendingLevel">
+            </div>
+            <div class="form-row">
+              <div class="form-col">
+                <label>Cash</label>
+                <input type="text" class="input-text" data-field="gear.cash">
+              </div>
+              <div class="form-col">
+                <label>Assets</label>
+                <input type="text" class="input-text" data-field="gear.assets">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Last saved: <span id="last-saved">Never</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
 </html>
