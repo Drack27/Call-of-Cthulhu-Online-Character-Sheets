@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply bg-cthulhu-bg text-cthulhu-text min-h-screen;
+    font-family: theme('fontFamily.serif');
+  }
+
+  * {
+    @apply border-cthulhu-border;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: theme('colors.cthulhu.bg'); }
+  ::-webkit-scrollbar-thumb { background: theme('colors.cthulhu.muted'); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: theme('colors.cthulhu.accent'); }
+}
+
+@layer components {
+  .sheet-input {
+    @apply bg-cthulhu-surface border border-cthulhu-border rounded px-2 py-1
+           text-cthulhu-text text-sm focus:outline-none focus:border-cthulhu-accent
+           focus:ring-1 focus:ring-cthulhu-accent/40 transition-colors w-full
+           placeholder:text-cthulhu-text-faint;
+  }
+
+  .sheet-card {
+    @apply bg-cthulhu-card border border-cthulhu-border rounded-lg p-4;
+  }
+
+  .section-title {
+    @apply text-xs uppercase tracking-widest text-cthulhu-accent font-mono
+           border-b border-cthulhu-border pb-1 mb-3;
+  }
+
+  .stat-box {
+    @apply flex flex-col items-center bg-cthulhu-surface border border-cthulhu-border
+           rounded-lg p-2 gap-1;
+  }
+
+  .stat-label {
+    @apply text-[10px] uppercase tracking-widest text-cthulhu-text-dim font-mono;
+  }
+
+  .stat-derived {
+    @apply text-[10px] text-cthulhu-text-faint font-mono;
+  }
+
+  .btn {
+    @apply px-3 py-1.5 rounded text-sm font-mono transition-colors cursor-pointer
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-cthulhu-accent hover:bg-cthulhu-accent-dim text-white;
+  }
+
+  .btn-ghost {
+    @apply btn border border-cthulhu-border hover:border-cthulhu-accent
+           hover:text-cthulhu-accent text-cthulhu-text-dim;
+  }
+
+  .btn-danger {
+    @apply btn border border-cthulhu-danger/50 hover:bg-cthulhu-danger/20
+           text-cthulhu-danger;
+  }
+
+  .tracker-pip {
+    @apply w-5 h-5 rounded-full border-2 cursor-pointer transition-colors;
+  }
+}

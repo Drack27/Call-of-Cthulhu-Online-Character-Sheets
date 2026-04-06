@@ -1,0 +1,12 @@
+{
+  "name": "coc-character-sheet-server",
+  "version": "1.0.0",
+  "description": "Call of Cthulhu investigator sheet — zero-dependency Node server",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {}
+}
